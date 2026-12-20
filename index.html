@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>KuraAni</title>
+  <meta name="theme-color" content="#121318">
+  <meta name="description" content="KuraAni — anime tracker powered by AniList">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-indigo': '#5F6FC6',
+        'brand-periwinkle': '#BAC3FF',
+        'success': '#4ADE80',
+        'warning': '#F8BC55',
+        'light-primary': '#4656AB',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5F6FC6',
+        'light-on-primary-container': '#FFFDFF',
+        'light-secondary': '#575C7F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0D5FE',
+        'light-on-secondary-container': '#565B7E',
+        'light-tertiary': '#7C5500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#9C6C00',
+        'light-on-tertiary-container': '#FFFDFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF8FF',
+        'light-on-background': '#1B1B21',
+        'light-surface': '#FBF8FF',
+        'light-surface-dim': '#DBD9E1',
+        'light-surface-bright': '#FBF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FA',
+        'light-surface-container': '#EFEDF5',
+        'light-surface-container-high': '#E9E7EF',
+        'light-surface-container-highest': '#E3E1E9',
+        'light-on-surface': '#1B1B21',
+        'light-surface-variant': '#E2E1F0',
+        'light-on-surface-variant': '#454651',
+        'light-outline': '#767683',
+        'light-outline-variant': '#C6C5D3',
+        'light-inverse-surface': '#303036',
+        'light-inverse-on-surface': '#F2EFF8',
+        'light-inverse-primary': '#BAC3FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#BAC3FF',
+        'dark-on-primary': '#13267C',
+        'dark-primary-container': '#5F6FC6',
+        'dark-on-primary-container': '#FFFDFF',
+        'dark-secondary': '#BFC4EC',
+        'dark-on-secondary': '#292E4E',
+        'dark-secondary-container': '#414769',
+        'dark-on-secondary-container': '#B1B6DE',
+        'dark-tertiary': '#F8BC55',
+        'dark-on-tertiary': '#432C00',
+        'dark-tertiary-container': '#9C6C00',
+        'dark-on-tertiary-container': '#FFFDFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121318',
+        'dark-on-background': '#E3E1E9',
+        'dark-surface': '#121318',
+        'dark-surface-dim': '#121318',
+        'dark-surface-bright': '#38393F',
+        'dark-surface-container-lowest': '#0D0E13',
+        'dark-surface-container-low': '#1B1B21',
+        'dark-surface-container': '#1F1F25',
+        'dark-surface-container-high': '#29292F',
+        'dark-surface-container-highest': '#34343A',
+        'dark-on-surface': '#E3E1E9',
+        'dark-surface-variant': '#454651',
+        'dark-on-surface-variant': '#C6C5D3',
+        'dark-outline': '#8F909D',
+        'dark-outline-variant': '#454651',
+        'dark-inverse-surface': '#E3E1E9',
+        'dark-inverse-on-surface': '#303036',
+        'dark-inverse-primary': '#4757AD',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em; height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Boot screen: Stitch loading layout with the cat loader (white cat on a
+       traveling periwinkle track). Kept inline so it paints before the app CSS. */
+    .atmosphere::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(120% 60% at 12% -5%, rgba(95, 111, 198, 0.55), transparent 62%),
+        radial-gradient(90% 48% at 92% 10%, rgba(186, 195, 255, 0.18), transparent 66%),
+        radial-gradient(85% 55% at 50% 104%, rgba(95, 111, 198, 0.26), transparent 72%),
+        linear-gradient(180deg, #151622 0%, #121318 52%, #0e0f14 100%);
+    }
+    .atmosphere::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(70% 45% at 50% 0%, rgba(186, 195, 255, 0.08), transparent 70%);
+      mix-blend-mode: screen;
+    }
+    .boot-stage { --cat-h: 140px; --sit: 0.44; --tail: calc(var(--cat-h) * (1 - var(--sit))); }
+    .boot-cat {
+      display: block;
+      height: var(--cat-h);
+      width: auto;
+      margin-bottom: calc(var(--tail) * -1);
+      position: relative;
+      z-index: 2;
+    }
+    .boot-track {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 12px;
+      border-radius: 9999px;
+      background: #30303A;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+      overflow: hidden;
+      margin-bottom: var(--tail);
+    }
+    .boot-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 36%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #7C8AE8, #BAC3FF);
+      animation: boot-travel 1.9s cubic-bezier(.4, 0, .2, 1) infinite;
+      animation-duration: 1.9s !important;
+      animation-iteration-count: infinite !important;
+      animation-fill-mode: both;
+    }
+    @keyframes boot-travel {
+      0%   { left: -36%; }
+      100% { left: 100%; }
+    }
+    .boot-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, .45) 50%, transparent 80%);
+      transform: translateX(-100%);
+      animation: boot-sweep 1.8s ease-in-out infinite;
+    }
+    @keyframes boot-sweep {
+      0%   { transform: translateX(-100%); }
+      60%  { transform: translateX(100%); }
+      100% { transform: translateX(100%); }
+    }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+  <div id="app" aria-busy="true">
+  <main class="app-shell w-full max-w-md mx-auto bg-dark-background text-dark-on-background font-body antialiased flex flex-col items-center justify-between px-page-margin py-gutter-xl relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none z-0 overflow-hidden atmosphere" aria-hidden="true"></div>
+
+    <div class="relative z-10 w-full flex items-center justify-between">
+      <span class="font-mono text-mono-sm text-dark-primary tracking-wider uppercase">KuraAni</span>
+      <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">v2.6</span>
+    </div>
+
+    <section aria-label="Application loading" class="relative z-10 w-full flex flex-col items-center gap-gutter-xl">
+      <div class="boot-stage w-64 flex flex-col items-center">
+        <img class="boot-cat" src="/boot-cat.webp" alt="" width="214" height="239">
+        <div class="boot-track" role="status" aria-label="Loading KuraAni">
+          <div class="boot-fill"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-center text-center gap-gutter-xs">
+        <h1 class="font-display text-display-lg-mobile text-dark-on-surface tracking-tight">List Your Anime</h1>
+        <p class="font-mono text-mono-sm text-dark-primary tabular-nums">SYNCING ANILIST…</p>
+      </div>
+    </section>
+
+    <div class="relative z-10 flex flex-col items-center gap-gutter-sm">
+      <a href="/" data-link class="px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container/75 backdrop-blur-md border border-dark-outline-variant/40 font-label text-label-md text-dark-on-surface-variant hover:text-dark-on-surface hover:border-dark-primary/50 transition-colors duration-state-change">Skip to Discover</a>
+    </div>
+  </main>
+</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

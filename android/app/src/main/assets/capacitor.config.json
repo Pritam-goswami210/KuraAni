@@ -1,0 +1,27 @@
+{
+	"appId": "com.kuraani.app",
+	"appName": "KuraAni",
+	"webDir": "dist",
+	"server": {
+		"cleartext": true
+	},
+	"plugins": {
+		"LocalNotifications": {
+			"enabled": true
+		},
+		"SystemBars": {
+			"style": "DARK",
+			"insentsHandling": "css"
+		},
+		"SplashScreen": {
+			"launchShowDuration": 3000,
+			"launchAutoHide": true,
+			"backgroundColor": "#121318",
+			"androidSplashResourceName": "splash",
+			"androidScaleType": "CENTER_CROP",
+			"showSpinner": false,
+			"splashFullScreen": true,
+			"splashImmersive": true
+		}
+	}
+}

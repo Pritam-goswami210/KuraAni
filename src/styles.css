@@ -1,0 +1,228 @@
+/* KuraAni app layer: atmosphere, motion, skeletons. Design tokens live in index.html. */
+
+/* ── Atmospheric background ────────────────────────────────────────────────
+   The Stitch files used a Google AIDA background image that is now dead (it
+   redirects to a sign-in page). Same mood, no broken image: layered periwinkle
+   glows over the dark indigo base. */
+.atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 60% at 12% -5%, rgba(95, 111, 198, 0.55), transparent 62%),
+    radial-gradient(90% 48% at 92% 10%, rgba(186, 195, 255, 0.18), transparent 66%),
+    radial-gradient(85% 55% at 50% 104%, rgba(95, 111, 198, 0.26), transparent 72%),
+    linear-gradient(180deg, #151622 0%, #121318 52%, #0e0f14 100%);
+}
+.atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(70% 45% at 50% 0%, rgba(186, 195, 255, 0.08), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* ── Anime Detail backdrop ────────────────────────────────────────────────
+   Same artwork as the foreground poster, enlarged and softened behind the
+   entire app container. The shell's overflow-hidden clips it to the app. */
+.detail-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.detail-backdrop-art {
+  position: absolute;
+  inset: -12%;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(4px) saturate(1.15);
+  opacity: 0.85;
+}
+.detail-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(18, 19, 24, 0.5) 0%, rgba(18, 19, 24, 0.22) 22%, rgba(18, 19, 24, 0.55) 40%, rgba(18, 19, 24, 0.75) 62%, rgba(18, 19, 24, 0.94) 100%),
+    radial-gradient(120% 60% at 50% 0%, rgba(95, 111, 198, 0.24), transparent 62%),
+    rgba(24, 26, 44, 0.3);
+}
+
+/* ── Page transitions ─────────────────────────────────────────────────── */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-in { animation: page-in 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fade-in 180ms ease-out both; }
+
+/* ── Cards ────────────────────────────────────────────────────────────── */
+.card-lift { transition: transform 160ms ease-out, border-color 160ms ease-out; }
+@media (hover: hover) {
+  .card-lift:hover { transform: translateY(-2px); }
+}
+.card-lift:active { transform: scale(0.985); }
+.tap:active { transform: scale(0.96); }
+.tap { transition: transform 120ms ease-out; }
+
+/* ── Progress bar ─────────────────────────────────────────────────────── */
+@keyframes progress-grow {
+  from { width: 0; }
+}
+.progress-fill {
+  animation: progress-grow 420ms cubic-bezier(0.2, 0, 0, 1) both;
+  transition: width 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ── Skeletons ────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -160% 0; }
+  100% { background-position: 260% 0; }
+}
+.skeleton {
+  background-image: linear-gradient(100deg, rgba(52, 52, 58, 0.55) 30%, rgba(69, 70, 81, 0.85) 50%, rgba(52, 52, 58, 0.55) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+/* ── Skeleton → content handoff ───────────────────────────────────────────
+   Applied right after skeleton HTML is replaced: new content fades in while
+   a single shimmer sweep crosses it, handing off from the loading state. */
+@keyframes skeleton-reveal {
+  from { opacity: 0.4; }
+  to   { opacity: 1; }
+}
+@keyframes skeleton-sweep {
+  0%   { background-position: -160% 0; opacity: 1; }
+  75%  { opacity: 1; }
+  100% { background-position: 260% 0; opacity: 0; }
+}
+.skeleton-handoff {
+  position: relative;
+  animation: skeleton-reveal 200ms ease-out both;
+}
+.skeleton-handoff::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: linear-gradient(100deg, transparent 32%, rgba(186, 195, 255, 0.18) 50%, transparent 68%);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: skeleton-sweep 420ms ease-out both;
+}
+
+/* ── Toggle knob: aqua stretch while sliding, then snap back ────────────── */
+@keyframes knob-aqua-right {
+  0%   { transform: translateX(0) scaleX(1); }
+  42%  { transform: translateX(7px) scaleX(1.5); }
+  72%  { transform: translateX(17px) scaleX(1.22); }
+  100% { transform: translateX(20px) scaleX(1); }
+}
+@keyframes knob-aqua-left {
+  0%   { transform: translateX(20px) scaleX(1); }
+  42%  { transform: translateX(13px) scaleX(1.5); }
+  72%  { transform: translateX(3px) scaleX(1.22); }
+  100% { transform: translateX(0) scaleX(1); }
+}
+.knob-aqua-right { animation: knob-aqua-right 500ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.knob-aqua-left  { animation: knob-aqua-left  500ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* ── Donut chart ──────────────────────────────────────────────────────── */
+@keyframes donut-draw {
+  from { stroke-dasharray: 0 400; }
+}
+.donut-seg {
+  animation: donut-draw 700ms cubic-bezier(0.2, 0, 0, 1) both;
+  transition: stroke-dasharray 500ms cubic-bezier(0.2, 0, 0, 1), stroke-dashoffset 500ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ── Airing pulse dot ─────────────────────────────────────────────────── */
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse-dot { animation: soft-pulse 1.8s ease-in-out infinite; }
+
+/* Anime Detail pages set display text in Inter; sizes, weight and tracking stay from the token. */
+.detail-inter .font-display,
+.detail-inter .font-headline { font-family: 'Inter', sans-serif; }
+
+/* ── Device viewport + safe areas ──────────────────────────────────────────
+   The shell fills the real device viewport instead of a fixed mockup height.
+   100dvh adapts to Android's dynamic bars; 100vh is the fallback for old WebViews. */
+.app-shell { min-height: 100vh; }
+@supports (height: 100dvh) {
+  .app-shell { min-height: 100dvh; }
+}
+
+/* Capacitor (Android) injects --safe-area-inset-* when it passes insets through;
+   env() covers iOS and browsers. Both default to 0 when neither is available. */
+:root {
+  --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --safe-right: var(--safe-area-inset-right, env(safe-area-inset-right, 0px));
+  --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --safe-left: var(--safe-area-inset-left, env(safe-area-inset-left, 0px));
+}
+
+/* Sticky headers keep their content below the status bar / camera cutout. */
+.safe-top { padding-top: calc(var(--safe-top) + 12px); }
+
+/* ── Reduced motion ───────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .page-in, .fade-in { animation: none !important; }
+}
+
+/* ── Bottom nav: liquid sliding pill ────────────────────────────────────
+   Spring-driven indicator tracking the active tab. Positioned absolutely
+   against the nav <ul> (which is `relative`) so it aligns exactly with the
+   active link on any screen size. Never shifts layout; composited. */
+.nav-pill {
+  position: absolute;
+  left: var(--pill-x, 0);
+  top: var(--pill-y, 0);
+  width: var(--pill-w, 0);
+  height: var(--pill-h, 0);
+  border-radius: 12px; /* rounded-lg, mirrors the active nav item */
+  pointer-events: none;
+  will-change: transform;
+  transition:
+    left 340ms cubic-bezier(0.32, 0.72, 0, 1),
+    top 340ms cubic-bezier(0.32, 0.72, 0, 1),
+    width 340ms cubic-bezier(0.32, 0.72, 0, 1),
+    height 340ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Glide phase: the pill first spans old + new tab so the leading edge
+   reaches the target immediately, then the trailing edge catches up. */
+.nav-pill.pill-glide {
+  transition-duration: 170ms;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Selected icon scales 1 → ~1.12 → 1, synced with the pill. */
+.nav-item-active .material-symbols-outlined {
+  animation: nav-icon-scale 480ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes nav-icon-scale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+
+/* Slightly more premium label brightening than the default state-change token. */
+.nav-link {
+  transition: color 220ms cubic-bezier(0.25, 0.8, 0.25, 1);
+}

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KuraAni</string>
+    <string name="title_activity_main">KuraAni</string>
+    <string name="package_name">com.kuraani.app</string>
+    <string name="custom_url_scheme">com.kuraani.app</string>
+</resources>
