@@ -119,3 +119,4 @@ The release output is generated at `android/app/build/outputs/apk/release/`. Pre
 - Tailwind CSS is loaded from the Play CDN to preserve the design tokens; vendor a compiled stylesheet for stricter production setups.
 - Browser notifications are delivered only while the app is open; Android builds use local notifications.
 - Dates without a known day default to the first of the month for scheduling, and the UI shows "Time TBA" when AniList provides no airing time.
+- Login system still doesn't work. I will try to fix this as soon as ppossible.
