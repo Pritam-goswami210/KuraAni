@@ -6,6 +6,7 @@ import { App } from '@capacitor/app';
 import { hydrateCache, prefetchAnime } from './api/anilist.js';
 import { initLocalNotifications, setReminderTapHandler, scheduleReminderNotification, cancelReminderNotification } from './notifications.js';
 import { initNavPill, capturePill } from './nav-pill.js';
+import { resolveAndroidBack } from './nav-back.js';
 import discover from './pages/discover.js';
 import myList from './pages/mylist.js';
 import detail from './pages/detail.js';
@@ -30,6 +31,13 @@ const ROUTES = [
 
 let current = null;
 
+// In-app history index. PushState increases it; popstate restores it from state.
+// Android Back uses it to decide between going back and going Home.
+let historyIndex = Number.isInteger(history.state?.idx) ? history.state.idx : 0;
+if (!Number.isInteger(history.state?.idx)) {
+  history.replaceState({ ...(history.state || {}), idx: 0 }, '', location.href);
+}
+
 function match(path) {
   for (const r of ROUTES) {
     const m = path.match(r.re);
@@ -39,10 +47,31 @@ function match(path) {
 }
 
 export function navigate(url, { replace = false } = {}) {
-  const state = { from: location.pathname + location.search };
-  if (replace) history.replaceState(state, '', url);
-  else history.pushState(state, '', url);
+  const from = location.pathname + location.search;
+  const next = new URL(url, location.origin);
+  const target = next.pathname + next.search + next.hash;
+  const currentUrl = location.pathname + location.search + location.hash;
+  // Never push the same screen twice (Back would otherwise appear stuck).
+  if (!replace && target === currentUrl) {
+    render();
+    return;
+  }
+  if (replace) {
+    history.replaceState({ from, idx: historyIndex }, '', url);
+  } else {
+    historyIndex += 1;
+    history.pushState({ from, idx: historyIndex }, '', url);
+  }
   render();
+}
+
+function goHome() {
+  if (location.pathname === '/' && !location.search) {
+    render();
+    return;
+  }
+  // Replace so pressing Back on Home exits normally instead of returning here.
+  navigate('/', { replace: true });
 }
 
 export function render({ preserveScroll = false } = {}) {
@@ -99,13 +128,30 @@ document.addEventListener('click', (e) => {
   navigate(href);
 });
 
-window.addEventListener('popstate', () => render());
+window.addEventListener('popstate', (e) => {
+  const idx = e.state?.idx;
+  if (Number.isInteger(idx)) historyIndex = Math.max(0, idx);
+  else historyIndex = Math.max(0, historyIndex - 1);
+  render();
+});
 
 // ── Deep link handling (AniList OAuth callback via custom URI scheme) ───────
 // On Android, AniList redirects to kuraani://auth/callback#access_token=...
 // Capacitor's App plugin delivers this via appUrlOpen. We re-route the WebView
 // so the callback page can read the token from location.hash.
 if (Capacitor.isNativePlatform()) {
+  // Android system Back: use the existing History API stack. Never auto-exit
+  // from an inner section, and always exit normally when already on Home.
+  App.addListener('backButton', () => {
+    const action = resolveAndroidBack({
+      pathname: location.pathname,
+      canGoBack: historyIndex > 0,
+    });
+    if (action === 'exit') App.exitApp();
+    else if (action === 'home') goHome();
+    else history.back();
+  });
+
   App.addListener('appUrlOpen', (data) => {
     try {
       const url = data.url;

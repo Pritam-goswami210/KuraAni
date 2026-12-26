@@ -2,6 +2,7 @@
 import { shell, brandHeader, libraryRow, emptyState, toast } from '../ui.js';
 import { entriesArray, state, setPref, bumpProgress, removeEntry, isAuthed } from '../store.js';
 import { STATUS_LABEL, titleOf, studioOf, debounce } from '../lib.js';
+import { sortByWatchStatus } from '../list-order.js';
 
 const TABS = [
   { key: 'all', label: 'All' },
@@ -126,7 +127,9 @@ function mount(root) {
       score: (a, b) => (b.media?.averageScore || 0) - (a.media?.averageScore || 0),
       progress: (a, b) => (b.media?.episodes ? b.progress / b.media.episodes : 0) - (a.media?.episodes ? a.progress / a.media.episodes : 0),
     }[sort];
-    return list.sort(by);
+    // Automatic watch-status order applies to Anime and Movies alike;
+    // the selected sort button only orders entries inside each status group.
+    return sortByWatchStatus(list, by);
   }
 
   function paint() {
